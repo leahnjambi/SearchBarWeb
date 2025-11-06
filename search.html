@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search Filter</title>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    input { margin: 20px; padding: 8px; width: 250px; }
+    ul { list-style: none; }
+    li { padding: 5px; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h2>City Search</h2>
+  <input type="text" id="search" placeholder="Type to search...">
+  <ul id="cityList">
+    <li>Nairobi</li>
+    <li>Nakuru</li>
+    <li>Kisumu</li>
+    <li>Mombasa</li>
+    <li>Eldoret</li>
+  </ul>
+
+  <script>
+    document.getElementById("search").onkeyup = function() {
+      let input = this.value.toLowerCase();
+      let cities = document.querySelectorAll("#cityList li");
+
+      cities.forEach(function(city){
+        if(city.textContent.toLowerCase().includes(input)) {
+          city.style.display = "";
+        } else {
+          city.style.display = "none";
+        }
+      });
+    };
+  </script>
+</body>
+</html>
